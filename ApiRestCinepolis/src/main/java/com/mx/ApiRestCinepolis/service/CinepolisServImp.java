@@ -31,26 +31,55 @@ public class CinepolisServImp implements CinepolisServ{
 	@Override
 	public boolean guardar(Cinepolis cinepoli) {
 		// TODO Auto-generated method stub
-		return false;
-	}
+		
+		boolean existe = false;
+		
+		for(Cinepolis p : mostrar()) {
 
+	        if(p.getNombre().equalsIgnoreCase(cinepoli.getNombre()) && p.getGenero().equalsIgnoreCase(cinepoli.getGenero())) {
+
+	            existe = true;
+	            break;
+	        }
+	    }
+
+	    if(!existe){
+	        cinepolisDao.save(cinepoli);
+	    }
+
+	    return existe;
+	}
+	@Transactional
 	@Override
 	public Cinepolis buscar(Integer idPeli) {
 		// TODO Auto-generated method stub
-		return null;
+		Cinepolis pelicula = cinepolisDao.findById(idPeli).orElse(null);
+	    return pelicula;
 	}
 
 	@Override
 	public boolean editar(Cinepolis cinepoli) {
 		// TODO Auto-generated method stub
-		return false;
+		if(buscar(cinepoli.getIdPeli()) != null){
+
+	        cinepolisDao.save(cinepoli);
+	        return true;
+
+	    }else
+	        return false;
+	    
 	}
 
 	@Override
 	public boolean eliminar(Integer idPeli) {
 		// TODO Auto-generated method stub
-		return false;
-	}
-	
+		if(buscar(idPeli) != null){
 
+	        cinepolisDao.deleteById(idPeli);
+	        return true;
+
+	    }else
+	        return false;
+	    }
+	
 }
